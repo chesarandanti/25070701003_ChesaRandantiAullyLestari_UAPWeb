@@ -1,4 +1,3 @@
-/* script.js - konfirmasi hapus, tampil/sembunyi password, ringkasan langsung pada form */
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-konfirmasi]').forEach(function (el) {
     el.addEventListener('click', function (event) {
