@@ -1,28 +1,23 @@
 <?php
-/* koneksi.php - konfigurasi, koneksi database, konstanta, array, dan fungsi kustom */
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 date_default_timezone_set('Asia/Jakarta');
 mysqli_report(MYSQLI_REPORT_OFF);
 
-/* Konstanta */
 const NAMA_LAB = 'Laboratorium Komputer Jurusan Ilmu Komputer';
 define('NAMA_APLIKASI', 'SIM-LAB');
 
-/* Tipe data array */
 $daftar_kategori     = ['Proyektor', 'Jaringan', 'Alat Ukur', 'Audio', 'Komputer'];
 $daftar_kondisi      = ['Baik', 'Perlu Kalibrasi'];
 $daftar_perlengkapan = ['Kabel Power', 'Tas/Case', 'Manual Book'];
 
-/* Koneksi database */
 $koneksi = mysqli_connect('localhost', 'root', '', 'db_uap_simlab');
 if (!$koneksi) {
     die('Koneksi database gagal. Pastikan MySQL aktif dan database db_uap_simlab sudah diimpor.');
 }
 mysqli_set_charset($koneksi, 'utf8mb4');
 
-/* Fungsi 1 - variable scope STATIC: nomor urut otomatis pada tabel */
 function nomor_urut()
 {
     static $nomor = 0;
@@ -30,14 +25,12 @@ function nomor_urut()
     return $nomor;
 }
 
-/* Fungsi 2 - variable scope GLOBAL: mengambil array kategori dari luar fungsi */
 function ambil_kategori()
 {
     global $daftar_kategori;
     return $daftar_kategori;
 }
 
-/* Fungsi bantu */
 function e($teks)
 {
     return htmlspecialchars((string) $teks, ENT_QUOTES, 'UTF-8');
@@ -73,7 +66,6 @@ function inisial($nama)
     return $hasil;
 }
 
-/* Ikon SVG inline */
 function ikon($nama)
 {
     $d = [
