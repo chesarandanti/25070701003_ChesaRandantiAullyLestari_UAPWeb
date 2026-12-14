@@ -11,7 +11,7 @@ $error   = '';
 $sukses  = '';
 $nilai   = ['nama' => '', 'email' => ''];
 
-/* ---------- REGISTRASI ---------- */
+/* ---------- BUAT REGISTRASI NYA ---------- */
 if (isset($_POST['register'])) {
     $mode  = 'register';
     $nama  = trim($_POST['nama'] ?? '');
@@ -50,7 +50,7 @@ if (isset($_POST['register'])) {
     }
 }
 
-/* ---------- LOGIN ---------- */
+/* ---------- MASUP KE LOGIN ---------- */
 if (isset($_POST['login'])) {
     $mode = 'login';
     $nama = trim($_POST['nama'] ?? '');
